@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM Helper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">📓</span>
+        <span class="logo-text">NotebookLM Helper</span>
+      </div>
+      <a href="https://notebooklm.google.com" target="_blank" class="open-link" title="NotebookLMを開く">
+        開く ↗
+      </a>
+    </header>
+
+    <!-- タブナビゲーション -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="webpage">ウェブページ</button>
+      <button class="tab-btn" data-tab="youtube">YouTube</button>
+      <button class="tab-btn" data-tab="note">ノート</button>
+      <button class="tab-btn" data-tab="search">検索</button>
+    </nav>
+
+    <!-- ウェブページタブ -->
+    <div class="tab-panel active" id="tab-webpage">
+      <div class="section">
+        <p class="description">現在のページの内容を抽出します。</p>
+        <button class="btn btn-primary" id="btn-extract-webpage">
+          <span class="btn-icon">🔍</span> ページを取得
+        </button>
+      </div>
+      <div class="preview-section" id="preview-webpage" style="display:none">
+        <label class="preview-label">プレビュー（編集可能）</label>
+        <textarea class="preview-area" id="text-webpage" rows="10"></textarea>
+        <button class="btn btn-copy" id="btn-copy-webpage">
+          <span class="btn-icon">📋</span> クリップボードにコピー
+        </button>
+      </div>
+    </div>
+
+    <!-- YouTubeタブ -->
+    <div class="tab-panel" id="tab-youtube">
+      <div class="section">
+        <p class="description">YouTube の検索結果ページを開いた状態で取得すると、表示されている動画の一覧（タイトル・URL）を抽出します。</p>
+        <button class="btn btn-primary" id="btn-extract-youtube">
+          <span class="btn-icon">▶</span> 動画一覧を取得
+        </button>
+      </div>
+      <div class="preview-section" id="preview-youtube" style="display:none">
+        <label class="preview-label">プレビュー（編集可能）</label>
+        <textarea class="preview-area" id="text-youtube" rows="10"></textarea>
+        <button class="btn btn-copy" id="btn-copy-youtube">
+          <span class="btn-icon">📋</span> クリップボードにコピー
+        </button>
+      </div>
+    </div>
+
+    <!-- ノートタブ -->
+    <div class="tab-panel" id="tab-note">
+      <div class="section">
+        <p class="description">メモを NotebookLM 用に整形してコピーします。</p>
+        <label class="input-label">ノート内容</label>
+        <textarea class="preview-area" id="input-note" rows="8" placeholder="ここにメモを入力してください..."></textarea>
+        <button class="btn btn-primary" id="btn-format-note">
+          <span class="btn-icon">✏️</span> 整形してプレビュー
+        </button>
+      </div>
+      <div class="preview-section" id="preview-note" style="display:none">
+        <label class="preview-label">プレビュー（編集可能）</label>
+        <textarea class="preview-area" id="text-note" rows="8"></textarea>
+        <button class="btn btn-copy" id="btn-copy-note">
+          <span class="btn-icon">📋</span> クリップボードにコピー
+        </button>
+      </div>
+    </div>
+
+    <!-- 検索タブ -->
+    <div class="tab-panel" id="tab-search">
+      <div class="section">
+        <p class="description">Google 検索結果ページの結果リストを取得します。</p>
+        <button class="btn btn-primary" id="btn-extract-search">
+          <span class="btn-icon">🔎</span> 検索結果を取得
+        </button>
+      </div>
+      <div class="preview-section" id="preview-search" style="display:none">
+        <label class="preview-label">プレビュー（編集可能）</label>
+        <textarea class="preview-area" id="text-search" rows="10"></textarea>
+        <button class="btn btn-copy" id="btn-copy-search">
+          <span class="btn-icon">📋</span> クリップボードにコピー
+        </button>
+      </div>
+    </div>
+
+    <!-- ローディング -->
+    <div class="loading" id="loading" style="display:none">
+      <div class="spinner"></div>
+      <span>取得中...</span>
+    </div>
+
+    <!-- エラー -->
+    <div class="error-msg" id="error-msg" style="display:none"></div>
+
+    <!-- トースト -->
+    <div class="toast" id="toast">クリップボードにコピーしました！</div>
+  </div>
+
+  <script src="utils/formatter.js"></script>
+  <script src="utils/clipboard.js"></script>
+  <script src="parsers/youtube_parser.js"></script>
+  <script src="parsers/note_parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
