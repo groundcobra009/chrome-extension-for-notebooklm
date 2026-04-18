@@ -1,11 +1,15 @@
 // utils/formatter.js — 各ソース種別の構造化テキスト生成
 
+function dedupeUrls(urls) {
+  return [...new Set(urls)];
+}
+
 function formatWebPage(data) {
   return data.url;
 }
 
 function formatYouTube(data) {
-  return data.items.map(item => item.url).join('\n');
+  return dedupeUrls(data.items.map(item => item.url)).join('\n');
 }
 
 function formatNote(input) {
@@ -13,5 +17,5 @@ function formatNote(input) {
 }
 
 function formatSearch(data) {
-  return data.items.map(item => item.url).join('\n');
+  return dedupeUrls(data.items.map(item => item.url)).join('\n');
 }
