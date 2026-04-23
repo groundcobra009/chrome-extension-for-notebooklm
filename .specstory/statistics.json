@@ -1,0 +1,13 @@
+{
+  "sessions": {
+    "76743745-2415-4a08-82d0-7e9719f18279": {
+      "user_message_count": 0,
+      "agent_message_count": 0,
+      "start_timestamp": "2026-04-20T07:45:40+09:00",
+      "end_timestamp": "1970-01-01T09:00:00+09:00",
+      "markdown_size_bytes": 162,
+      "provider": "copilotide",
+      "last_updated": "2026-04-19T22:45:46Z"
+    }
+  }
+}

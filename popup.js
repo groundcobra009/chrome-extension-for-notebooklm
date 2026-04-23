@@ -72,13 +72,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     copyToClipboard('youtube');
   });
 
-  // === ノート ===
-  document.getElementById('btn-format-note').addEventListener('click', () => {
+  // === note.com ===
+  document.getElementById('btn-extract-note').addEventListener('click', async () => {
+    showLoading();
     hideError();
-    const input = document.getElementById('input-note').value.trim();
-    if (!input) { showError('ノート内容を入力してください。'); return; }
-    const text = formatNote(input);
-    showPreview('note', text);
+    try {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      const url = tab.url || '';
+      if (!url.includes('note.com')) {
+        throw new Error('note.com のページを開いてください。');
+      }
+      const results = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: extractNoteSearchResults,
+      });
+      const data = results[0].result;
+      if (!data || data.items.length === 0) {
+        throw new Error('記事一覧を取得できませんでした。note.com の検索結果ページを開いてください。');
+      }
+      const text = formatNote(data);
+      showPreview('note', text);
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      hideLoading();
+    }
   });
 
   document.getElementById('btn-copy-note').addEventListener('click', () => {
@@ -227,6 +245,26 @@ async function extractYouTubeSearchResults() {
   window.scrollTo(0, 0);
 
   return { query, items: collectItems() };
+}
+
+function extractNoteSearchResults() {
+  const items = [];
+  const seen = new Set();
+
+  // note.com 記事カードのリンクを取得
+  // 記事URL は /n/ または /@username/ から始まるパス
+  const links = document.querySelectorAll('a[href]');
+  links.forEach(a => {
+    const href = a.getAttribute('href') || '';
+    const url = href.startsWith('http') ? href : 'https://note.com' + href;
+    // 記事URLパターン: note.com/*/n/* または note.com/n/*
+    if (!/note\.com\/.+\/n\//.test(url) && !/note\.com\/n\//.test(url)) return;
+    if (seen.has(url)) return;
+    seen.add(url);
+    items.push({ url });
+  });
+
+  return { items };
 }
 
 function extractGoogleSearchContent() {

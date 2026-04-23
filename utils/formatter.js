@@ -12,8 +12,8 @@ function formatYouTube(data) {
   return dedupeUrls(data.items.map(item => item.url)).join('\n');
 }
 
-function formatNote(input) {
-  return input.trim();
+function formatNote(data) {
+  return dedupeUrls(data.items.map(item => item.url)).join('\n');
 }
 
 function formatSearch(data) {
